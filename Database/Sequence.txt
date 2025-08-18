@@ -1,0 +1,38 @@
+Create Table\Create_ddlCountryTable.sql
+Create Table\Create_ddlStateTable.sql
+Create Table\Create_ddlDistrictTable.sql
+Create Table\Create_UserDetails.sql
+Create Table\Create_ddlAccountTypeTable.sql
+Create Table\Create_ddlGenderTable.sql
+Create Table\Create_ddlPreferedBranchTable.sql
+Create Table\Create_ddlOccupationTable.sql
+Create Table\Create_ddlReligionTable.sql
+Create Table\Create_ddlCasteTable.sql
+Create Table\Create_ddlAnnualIncomeTable.sql
+Create Table\Create_ddlSourceIncomeTable.sql
+Create Table\Create_ddlNetWorthTable.sql
+Create Table\Create_ddlCOBTable.sql
+Create Table\Create_ddlMaritalStatusTable.sql
+Create Table\Create_ddlNomineeRelationTable.sql
+Create Table\Create_ddlAddressProofTable.sql
+Create Table\Create_UserDocuments.sql
+
+Insert Data\Insert_ddlCountryTable.sql
+Insert Data\Insert_ddlStateTable.sql
+Insert Data\Insert_ddlDistrictTable.sql
+Insert Data\Insert_ddlAccountTypeTable.sql
+Insert Data\Insert_ddlGenderTable.sql
+Insert Data\Insert_ddlPreferedBranchTable.sql
+Insert Data\Insert_ddlOccupationTable.sql
+Insert Data\Insert_ddlReligionTable.sql
+Insert Data\Insert_ddlCasteTable.sql
+Insert Data\Insert_ddlAnnualIncomeTable.sql
+Insert Data\Insert_ddlSourceIncomeTable.sql
+Insert Data\Insert_ddlNetWorthTable.sql
+Insert Data\Insert_ddlCOBTable.sql
+Insert Data\Insert_ddlMaritalStatusTable.sql
+Insert Data\Insert_ddlNomineeRelationTable.sql
+Insert Data\Insert_ddlAddressProofTable.sql
+
+Procedures\pr_InsertUserDetails.sql
+Procedures\pr_a_UserDocumentsAddUpdate.sql
