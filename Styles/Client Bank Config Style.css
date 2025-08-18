@@ -1,0 +1,70 @@
+﻿/* Form Rows, TExtboxes */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-container {
+    margin-top: 30px;
+}
+
+/* Table */
+.documentTable {
+    width: 80%; /* Adjust this percentage as needed */
+    margin: auto; /* Centers the table */
+}
+
+    .documentTable th, .documentTable td {
+        padding: 8px;
+        font-size: 14px; /* Reduce text size */
+        text-align: center; /* Center align text */
+    }
+
+.selectRow {
+    font-size: 16px; /* Adjust icon size */
+}
+
+.documentTable tbody tr:nth-child(odd) {
+    background-color: #d1e6f3;
+}
+
+.documentTable tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+.checkbox-center {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Button */
+.bttn {
+    background-color: #a6dffd;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 400;
+    border: 1px solid transparent;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: .25rem;
+}
+
+    .bttn:hover {
+        opacity: 0.8;
+    }
+
+/* Bank Logo Preview */
+.form-control-file {
+    margin-top: 8px;
+}
+
+.MessageUser {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    margin-top: 10px;
+}

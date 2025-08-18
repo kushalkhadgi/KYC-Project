@@ -1,0 +1,57 @@
+﻿/* Form Rows, TExtboxes */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-container {
+    margin-top: 30px;
+}
+
+.required{
+    color:red;
+}
+
+/* Table */
+.documentTable {
+    width: 80%; /* Adjust this percentage as needed */
+    margin: auto; /* Centers the table */
+    border-collapse: collapse;
+    border
+}
+
+    .documentTable th, .documentTable td {
+        padding: 8px;
+        font-size: 14px; /* Reduce text size */
+        text-align: center; /* Center align text */
+        border: 1px solid #ccc;
+    }
+
+.selectRow {
+    font-size: 16px; /* Adjust icon size */
+}
+
+.documentTable tbody tr:nth-child(odd) {
+    background-color: #d1e6f3;
+}
+
+.documentTable tbody tr:nth-child(even) {
+    background-color: #ffffff;
+}
+
+
+/* Button */
+.bttn {
+    background-color: #a6dffd;
+    text-align: center;
+    vertical-align: middle;
+    font-weight: 400;
+    border: 1px solid transparent;
+    padding: .375rem .75rem;
+    font-size: 1rem;
+    line-height: 1.5;
+    border-radius: .25rem;
+}
+
+    .bttn:hover {
+        opacity: 0.8;
+    }

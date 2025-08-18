@@ -1,0 +1,333 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    background-color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Navbar */
+.navbar {
+    background-color: #60addf;
+    padding: 10px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-logo {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    margin-right: 20px;
+}
+
+/* Main Container */
+.container {
+    display: flex;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 1200px;
+}
+
+/*Vertical Step Indicator i.e. of desktop Mode */
+.step-indicator-vertical-container {
+    width: 200px;
+    margin-right: 30px;
+}
+
+.step-indicator-vertical {
+    list-style: none;
+    padding: 0;
+    counter-reset: step-counter;
+}
+
+    .step-indicator-vertical li {
+        display: flex;
+        align-items: center;
+        margin-bottom: 50px;
+        color: lightgray;
+        position: relative;
+        padding-left: 80px;
+        min-height: 70px;
+    }
+
+        .step-indicator-vertical li:before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            border: 2px solid #3e8ece;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #3e8ece;
+            text-align: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 2;
+        }
+
+        .step-indicator-vertical li.active {
+            color: #3e8ece;
+            font-weight: bold;
+        }
+
+            .step-indicator-vertical li.active:before {
+                background-color: #3e8ece;
+                color: #fff;
+            }
+
+        .step-indicator-vertical li:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: calc(100% + 10px);
+            background-color: lightgray;
+            left: 29px;
+            top: 60px;
+            z-index: 1;
+        }
+
+        .step-indicator-vertical li.active:not(:last-child)::after {
+            background-color: #3e8ece;
+        }
+
+/* Form Area */
+.form-container {
+    flex-grow: 1;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    padding: 20px 30px;
+    width: 100%;
+}
+
+.form-header {
+    background-color: #f7f7f7;
+    padding: 15px;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+}
+
+    .form-step.active {
+        display: block !important;
+    }
+
+/* Buttons */
+.step-button-container {
+    margin-top: 20px;
+    text-align: right;
+}
+
+.step-button {
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin: 5px;
+}
+
+    .step-button:hover {
+        background-color: #0056b3;
+    }
+
+/* Horizontal Step Indicator - Only for Tablets */
+.step-indicator-horizontal {
+    /*display: none;*/ /* hidden by default */
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    justify-content: space-between;
+    background-color: #f7f7f7;
+    border-radius: 8px;
+}
+
+    .step-indicator-horizontal li {
+        flex: 1;
+        text-align: center;
+        color: #aaa;
+        font-weight: bold;
+        font-size: 14px;
+        position: relative;
+    }
+
+        .step-indicator-horizontal li.active {
+            color: #3e8ece;
+        }
+
+
+/* Form Rows, Dropdowns and Textboxes */
+.form-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px; /* Provides consistent spacing */
+    margin-bottom: 20px;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 250px; /* Ensures fields are aligned in a row */
+    position: relative;
+}
+
+    .form-group label {
+        transition: all 0.5s ease-in-out;
+        font-weight: normal;
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+        .form-group label.active {
+            font-weight: bold;
+            color: #007bff; /* Highlight color */
+        }
+
+    .form-group input,
+    .form-group select {
+        width: 100%; /* Ensures equal width */
+        padding: 10px;
+        font-size: 16px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+        }
+
+.required {
+    color: red;
+    font-size: 16px;
+}
+
+/* OTP & Verify Button */
+.button-container {
+    display: flex;
+    justify-content: space-evenly; /* Center aligns buttons */
+    gap: 20px; /* Adds space between buttons */
+    margin-top: 10px;
+    margin-bottom: 30px;
+}
+
+.otp-verify-button,
+.verify-aadhar-button {
+    min-width: 150px; /* Ensures both buttons have equal width */
+    padding: 10px;
+    background-color: #3e8ece;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    text-align: center;
+}
+
+    .otp-verify-button:hover,
+    .verify-aadhar-button:hover {
+        background-color: #2c6fa7;
+    }
+
+/*Radio Button For Nominee*/
+.radio-button {
+    display: flex;
+    gap: 15px;
+}
+
+.radio1 {
+    margin-right: 200px;
+}
+
+/*Checkboxes for Nominee*/
+.checkbox-container {
+    display: flex;
+    gap: 30px; /* Space between checkboxes */
+    flex-wrap: wrap;
+    padding: 10px 15px;
+}
+
+.checkbox-box {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Space between checkbox and text */
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 150px; /* Adjust width as needed */
+    justify-content: center;
+}
+
+
+/* Desktop - Show Vertical Indicator, Hide Horizontal */
+@media (min-width: 769px) {
+    .step-indicator-vertical-container {
+        display: block;
+    }
+
+    .step-indicator-horizontal {
+        display: none;
+    }
+}
+
+/* Tablet - Show Horizontal Indicator, Hide Vertical */
+@media (max-width: 768px) and (min-width: 481px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .step-indicator-vertical-container, .separator {
+        display: none;
+    }
+
+    .step-indicator-horizontal {
+        display: flex;
+    }
+
+    .form-group {
+        width: 50%; /* Reduce width to 80% */
+    }
+}
+
+/* Mobile - Hide All Indicators */
+@media (max-width: 480px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .step-indicator-vertical-container, .separator, .step-indicator-horizontal {
+        display: none;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 10px; /* Reduce spacing */
+    }
+
+    .form-group {
+        width: 100%; /* Full width for better usability */
+    }
+}

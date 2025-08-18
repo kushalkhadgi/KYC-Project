@@ -1,0 +1,113 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Trust_Project.SiteMaster" %>
+
+<!DOCTYPE html>
+
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - My ASP.NET Application</title>
+    <link rel="stylesheet" href="Styles/Navbar Style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+
+</head>
+<body>
+    <form runat="server">
+        <asp:ScriptManager runat="server"></asp:ScriptManager>
+
+        <!-- Navbar -->
+        <nav >
+            <%-- Upper Navbar --%>
+            <div class="upper-navbar">
+                <asp:Image ID="imgNavbarLogo" runat="server" CssClass="header-logo" />
+                <asp:Label ID="lblNavbarTitle" runat="server" CssClass="header-title"></asp:Label>
+
+
+                <div class="nav-icon">
+                    <div class="menu-icon" style="color:aliceblue; font-size: 1.5em;">
+                        <i class="fas fa-bars" onclick="toggleMenu()"></i>
+                    </div>
+                    <div class="menu-icon" style="color:aliceblue">
+                        <i class="fas fa-power-off"></i>
+                    </div>
+                </div>
+            </div>
+                <%-- Below Navbar --%>
+            <div class="below-navbar">
+                <div class="container">
+                    <ul class="navbar-nav d-flex flex-row justify-content-center">
+                        <li class="nav-item">
+                            <a class="nav-link" id="dynamicNavText"></a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link">
+                                <%: DateTime.Now.ToString("MMMM dd, yyyy") %> 
+                                [<%: GetFinancialYear() %>]
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        
+
+            <%-- Sidebar Menu Opening from Right Below Navbar --%>
+            <div id="rightMenu" class="right-side-menu">
+                <a href="/Header/Client_Bank_Config.aspx" id="menu-client-bank">Client Bank Config</a>
+                <a href="/Header/Bank_Admin_Creation.aspx" id="menu-bank-admin">Bank Admin Creation</a>
+                <a href="/Header/Branch_Creation.aspx" id="menu-branch-creation">Branch Creation</a>
+                <a href="/Header/Bank_Logo_Updation.aspx" id="menu-logo-updation">Logo Updation</a>
+            </div>
+        </nav>
+            
+
+        <div class="container body-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            var navTextElement = document.getElementById("dynamicNavText");
+
+            var fullPath = window.location.pathname.toLowerCase();
+            var pageName = fullPath.split('/').pop(); // Get last part of URL i.e. only name o f file
+
+            if (pageName === "" || pageName.indexOf(".aspx") === -1) {
+                pageName += ".aspx"; // add .aspx if missing in the pagename
+            }
+
+            var pageTitles = {
+                "client_bank_config.aspx": "Client Bank Config",
+                "bank_admin_creation.aspx": "Bank Admin Creation",
+                "branch_creation.aspx": "Branch Creation",
+                "bank_logo_updation.aspx": "Bank Logo"
+            };
+
+            navTextElement.innerText = pageTitles[pageName] || "";
+        });
+
+        function toggleMenu() {
+            var menu = document.getElementById("rightMenu");
+            if (menu.style.right === "0px") {
+                menu.style.right = "-250px";
+            } else {
+                menu.style.right = "0px";
+            }
+        }
+
+        // Close menu when clicking outside
+        document.addEventListener("click", function (event) {
+            var menu = document.getElementById("rightMenu");
+            var menuIcon = document.querySelector(".menu-icon");
+
+            if (!menu.contains(event.target) && !menuIcon.contains(event.target)) {
+                menu.style.right = "-250px";
+            }
+        });
+
+    </script>
+</body>
+</html>
